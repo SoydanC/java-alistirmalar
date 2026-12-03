@@ -1,0 +1,105 @@
+package javaapplication22;
+
+import java.util.Scanner;
+
+public class JavaApplication22 {
+
+    public static void main(String[] args) {
+        Scanner klavye = new Scanner(System.in);
+        System.out.println("gun giriniz: ");
+        int gun = klavye.nextInt();
+        System.out.println("ay giriniz: ");
+        int ay = klavye.nextInt();
+
+        if (ay < 1 || ay > 12) {
+            System.out.println("gecersiz ay");
+        } else {
+            String mevsim1 = "";
+            if ((ay == 12 || ay == 1) || ay == 2) {
+                mevsim1 = "Kis";
+            } else if ((ay == 3 || ay == 4) || ay == 5) {
+                mevsim1 = "Ilkbahar";
+            } else if ((ay == 6 || ay == 7) || ay == 8) {
+                mevsim1 = "Yaz";
+            } else if ((ay == 9 || ay == 10) || ay == 11) {
+                mevsim1 = "Sonbahar";
+            }
+
+            String mevsim2 = "";
+            switch (ay) {
+                case 12:
+                case 1:
+                case 2:
+                    mevsim2 = "Kis";
+                    break;
+                case 3:
+                case 4:
+                case 5:
+                    mevsim2 = "Ilkbahar";
+                    break;
+                case 6:
+                case 7:
+                case 8:
+                    mevsim2 = "Yaz";
+                    break;
+                case 9:
+                case 10:
+                case 11:
+                    mevsim2 = "Sonbahar";
+                    break;
+            }
+
+            String mevsim3 = "";
+            switch (ay) {
+                case 12:
+                    if (gun >= 21) {
+                        mevsim3 = "Kis";
+                    } else {
+                        mevsim3 = "Sonbahar";
+                    }
+                    break;
+                case 1:
+                case 2:
+                    mevsim3 = "Kis";
+                    break;
+                case 3:
+                    if (gun >= 21) {
+                        mevsim3 = "Ilkbahar";
+                    } else {
+                        mevsim3 = "Kis";
+                    }
+                    break;
+                case 4:
+                case 5:
+                    mevsim3 = "Ilkbahar";
+                    break;
+                case 6:
+                    if (gun >= 21) {
+                        mevsim3 = "Yaz";
+                    } else {
+                        mevsim3 = "Ilkbahar";
+                    }
+                    break;
+                case 7:
+                case 8:
+                    mevsim3 = "Yaz";
+                    break;
+                case 9:
+                    if (gun >= 23) {
+                        mevsim3 = "Sonbahar";
+                    } else {
+                        mevsim3 = "Yaz";
+                    }
+                    break;
+                case 10:
+                case 11:
+                    mevsim3 = "Sonbahar";
+                    break;
+            }
+
+            System.out.println("if-else: " + mevsim1);
+            System.out.println("Switch: " + mevsim2);
+            System.out.println("Astronomik: " + mevsim3);
+        }
+    }
+}
