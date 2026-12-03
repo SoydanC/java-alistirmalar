@@ -1,0 +1,54 @@
+package javaapplication23;
+
+import java.util.Scanner;
+
+public class JavaApplication23 {
+
+    public static void main(String[] args) {
+        Scanner klavye = new Scanner(System.in);
+        int gunSayisi = 0;
+
+        System.out.println("Gun giriniz:");
+        int gun = klavye.nextInt();
+        System.out.println("Ay giriniz:");
+        int ay = klavye.nextInt();
+        System.out.println("Yil giriniz:");
+        int yil = klavye.nextInt();
+
+        boolean artikYil = (yil % 4 == 0 && yil % 100 != 0) || (yil % 400 == 0);
+
+        switch (ay) {
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                gunSayisi = 30;
+                break;
+            case 2:
+                if (artikYil==true) {
+                    gunSayisi = 29;
+                } else {
+                    gunSayisi = 28;
+                }
+                break;
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 8:
+            case 10:
+            case 12:
+                gunSayisi = 31;
+                break;
+            default:
+                gunSayisi = -1;
+                break;
+        }
+
+        if (ay < 1 || ay > 12 || gun < 1 || gun > gunSayisi) {
+            System.out.println("tarih gecersiz.");
+        } else {
+            System.out.println(gun + "/" + ay + "/" + yil + " gecerli bir tarihtir.");
+        }
+    }
+}
