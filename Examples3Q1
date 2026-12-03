@@ -1,0 +1,22 @@
+
+package javaapplication22;
+import java.util.Scanner;
+
+public class JavaApplication22 {
+
+    public static void main(String[] args) {
+     Scanner klavye = new Scanner(System.in);
+        System.out.println("Bir yil giriniz: ");
+        int yil = klavye.nextInt();
+        if ((yil%4 == 0 && yil%100 != 0)|| yil%400==0){
+        System.out.println( yil  +" bir yildir");
+        
+        }
+        else {
+        System.out.println( yil  +" artik bir yil degildir.");
+        }
+        
+        
+    }
+    
+}
