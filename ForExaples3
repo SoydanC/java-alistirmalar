@@ -1,0 +1,18 @@
+import java.util.Scanner;
+
+public class ForExaples3 {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Baslangic sayisini giriniz: ");
+        int sayi = input.nextInt();
+
+        System.out.print("Kac terim uretilecek?: ");
+        int terimSayisi = input.nextInt();
+
+        for (int i = 1; i <= terimSayisi; i++) {
+            System.out.println(sayi);
+            sayi = sayi * 2 + 1;
+        }
+    }
+}
