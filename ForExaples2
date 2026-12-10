@@ -1,0 +1,52 @@
+import java.util.Scanner;
+
+public class SuTakip {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+
+        System.out.print("Gunluk su hedefinizi (Litre) giriniz: ");
+        double gunlukHedef = input.nextDouble();
+
+        double toplamSu = 0;
+
+        System.out.println("\n=== 7 Gunluk Su Takip Programi ===");
+
+        for (int gun = 1; gun <= 7; gun++) {
+            System.out.println("\n" + gun + ". gun icin durum kodu giriniz:");
+            System.out.println("1 - Az ictim (0.8 L)");
+            System.out.println("2 - Normal ictim (1.5 L)");
+            System.out.println("3 - Cok ictim (2.3 L)");
+            System.out.print("Seciminiz: ");
+            int secim = input.nextInt();
+
+            double gunlukIcilen = 0;
+
+            switch (secim) {
+                case 1:
+                    gunlukIcilen = 0.8;
+                    break;
+                case 2:
+                    gunlukIcilen = 1.5;
+                    break;
+                case 3:
+                    gunlukIcilen = 2.3;
+                    break;
+                default:
+                    System.out.println("Gecersiz kod! Bu gun 0 L olarak hesaplandi.");
+                    break;
+            }
+
+            toplamSu += gunlukIcilen;
+            System.out.println(gun + ". gun icilen: " + gunlukIcilen + " L");
+        }
+
+        double haftalikHedef = gunlukHedef * 7;
+
+        System.out.println("\nHaftalik toplam icilen su: " + toplamSu + " L");
+        if (toplamSu >= haftalikHedef) {
+            System.out.println("Tebrikler! Haftalik su hedefinizi tutturdunuz.");
+        } else {
+            System.out.println("Maalesef haftalik su hedefinizi tutturamadiniz.");
+        }
+    }
+}
